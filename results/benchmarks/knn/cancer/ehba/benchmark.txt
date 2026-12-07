@@ -1,0 +1,11 @@
+Info Example:
+		--- [variant] ---
+Specific Score: Masked Model Score | Raw Model Score 
+...
+
+		--- [ehba] ---
+Balanced Accuracy: 0.9517270079067832 | 0.9553682896379525 
+Precision: 0.9615384615384616 | 0.9444444444444444 
+Recall: 0.9259259259259259 | 0.9444444444444444 
+Brier Score: 0.04195804195804196 | 0.04195804195804196 
+F1 Score: 0.9433962264150944 | 0.9444444444444444 
