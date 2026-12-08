@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 import numpy as np
-import os
 
 # --- Data ---
 def load_split(
@@ -25,21 +24,20 @@ def load_split(
     return np.load(x_path), np.load(y_path)
 
 # --- Result Layout ---
-def result_dir(
+def path_creator(
         results_dir: str | Path, 
         *,
         kind: str = None, 
         variant: str = None,
         ) -> Path:
     # --- Documentation ---
-    """<results_dir>/<kind> (optional)/<variant> (optional), e.g. optimizations/knn/hba."""
+    """`<results_dir>/<kind> (optional)/<variant> (optional)/`, e.g. `optimizations/knn/hba`."""
     # --- Itertion ---
     for sub_dir in [kind, variant]:
         if sub_dir is not None:
            results_dir = Path(results_dir).joinpath(sub_dir)
     # --- Return ---
     return Path(results_dir)
-    
 
 # --- Optimization Results ---
 def save_optimization(

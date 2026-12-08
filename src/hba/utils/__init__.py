@@ -11,5 +11,5 @@ __all__ = [
     # --- config ---
     "load_config", "resolve_variants", "optimizer_params"
     # --- io ---
-    "load_split", "result_dir", "save_optimization", "load_optimization", "save_json", "save_txt"
+    "load_split", "path_creator", "save_optimization", "load_optimization", "save_json", "save_txt"
 ]

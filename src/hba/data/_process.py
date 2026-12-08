@@ -8,7 +8,7 @@ from sklearn.model_selection import train_test_split
 # --- Funcs ---
 def process_and_split(
         csv_path: Path | str,
-        dataset: Literal["cancer", "ionosphere"],
+        dataset: Literal["cancer", "ionosphere", "telescope"],
         splits_save_path: Path | str,
         y_column: str | int,
         y_true: str | int,
