@@ -11,7 +11,7 @@ from datetime import datetime as dt
 from hba.utils.builders import build_optimizer, build_problem
 from hba.utils.cli import make_parser
 from hba.utils.config import load_config, resolve_variants
-from hba.utils.io import load_split, result_dir, save_optimization
+from hba.utils.io import load_split, path_creator, save_optimization
 
 # --- Constants ---
 TASK = "knn"
@@ -28,7 +28,7 @@ def run_variant(cfg: dict, variant: str, x_train, y_train) -> None:
     best_mask = problem.decode(best_position)
     # --- Saving ---
     save_optimization(
-        result_dir(
+        path_creator(
             cfg["paths"]["artifact_dir"],
             kind="optimizations", 
             variant=variant),

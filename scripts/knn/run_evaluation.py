@@ -8,10 +8,11 @@ sys.path.insert(0, str(SRC))
 
 # --- Imports ---
 from hba.evaluation import final_hba_model_evaluation, final_raw_model_evaluation
+from hba.evaluation.evaluation import _EVAL_FUNCS
 from hba.utils.builders import build_problem
 from hba.utils.cli import make_parser
 from hba.utils.config import load_config, resolve_variants
-from hba.utils.io import load_optimization, load_split, result_dir, save_json, save_txt
+from hba.utils.io import load_optimization, load_split, path_creator, save_json, save_txt
 
 # --- Constants ---
 TASK = "knn"
@@ -30,7 +31,7 @@ def evaluate_variant(
     benchmark_dir = cfg["paths"]["benchmark_dir"]
     # --- Loading the Optimization Outcome ---
     best_mask = load_optimization(
-        result_dir(
+        path_creator(
             artifact_dir, 
             kind="optimizations", 
             variant=variant))["best_mask"]
@@ -38,22 +39,12 @@ def evaluate_variant(
     problem = build_problem(cfg, x_train, y_train)
     masked_model_scores: dict = final_hba_model_evaluation(
         problem, best_mask, x_train, y_train, x_test, y_test)
-    # --- Saving ---
-    save_json(
-        result_dir(
-            artifact_dir, 
-            kind="evaluations", 
-            variant=variant) / "test_scores.json",
-        {
-            "masked_model_scores" : masked_model_scores,
-            "raw_model_scores" : raw_model_scores
-        })
     # --- Printing Info ---
     variant_txt = variant_info(
         variant, raw_model_scores, masked_model_scores)
     # --- Saving Results ---
     save_txt(
-        result_dir(benchmark_dir, variant = variant) / "benchmark.txt", 
+        path_creator(benchmark_dir, variant = variant) / "benchmark.txt", 
         general_txt + variant_txt
     )
 
@@ -78,30 +69,22 @@ def variant_info(
         masked_model_scores: dict
         ) -> str:
     # --- Building Text File ---
-    variant_txt = (
-        # --- Variant ---
-        f"\t\t--- [{variant}] ---\n"
-        # --- Accuracy ---
-        f"Balanced Accuracy: "
-        f"{masked_model_scores["balanced_accuracy"]} | "
-        f"{raw_model_scores["balanced_accuracy"]} \n"
-        # --- Precision ---
-        f"Precision: "
-        f"{masked_model_scores["precision"]} | "
-        f"{raw_model_scores["precision"]} \n"
-        # --- Recall ---
-        f"Recall: "
-        f"{masked_model_scores["recall"]} | "
-        f"{raw_model_scores["recall"]} \n"
-        # --- Brier Score ---
-        f"Brier Score: "
-        f"{masked_model_scores["brier_score"]} | "
-        f"{raw_model_scores["brier_score"]} \n"
-        # --- F1 Score ---
-        f"F1 Score: "
-        f"{masked_model_scores["f1"]} | "
-        f"{raw_model_scores["f1"]} \n"
-    )
+    variant_txt = f"\t\t--- [{variant}] ---\n"
+    # --- Iterating Over Other Evaluations ---
+    for eval_func in _EVAL_FUNCS.items():
+        if eval_func[0] == "confusion_matrix":
+            variant_txt += (
+                f"{eval_func[0]}: \n"
+                f"{masked_model_scores[eval_func]}"
+                f"\n Vs \n"
+                f"{raw_model_scores[eval_func]} \n"
+            )
+        else:
+            variant_txt += (
+                f"{eval_func[0]}: "
+                f"{masked_model_scores[eval_func]} | "
+                f"{raw_model_scores[eval_func]} \n"
+            )
     # --- Printing Info ---
     print(variant_txt)
     # --- Return ---
