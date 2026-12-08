@@ -1,0 +1,76 @@
+# One config for every HBA variant.
+#   python scripts/knn/run_optimization.py configs/knn.toml --variant hba
+#   python scripts/knn/run_optimization.py configs/knn.toml --variant all
+#   python scripts/knn/run_evaluation.py   configs/knn.toml --variant all
+
+[paths]
+data_dir = "../data/splits/telescope/"      # contains x_train.npy, y_train.npy, x_test.npy, y_test.npy
+artifact_dir = "../artifacts/knn/telescope/"
+benchmark_dir = "../results/benchmarks/knn/telescope/"
+
+[problem]
+alpha = 0.99       # fitness = alpha * (1 - balanced_accuracy) + (1 - alpha) * feature_ratio
+
+[knn]
+n_neighbors = 5
+weights = "uniform"
+algorithm = "auto"
+leaf_size = 30
+p = 2
+metric = "minkowski"
+n_jobs = 10
+
+[cv]
+n_splits = 5
+shuffle = true
+random_state = 42
+
+# --- Optimizers -------------------------------------------------------------
+# Shared by every variant, so comparisons use identical settings.
+[optimizer.common]
+pop_size = 30
+max_iter = 100
+seed = 42
+
+# Only variant-specific parameters below; they override [optimizer.common].
+[optimizer.variants.hba]
+beta = 6.0
+C = 2.0
+
+[optimizer.variants.alpha4]
+beta = 6.0
+C = 2.0
+alpha_mode = "paper"
+
+[optimizer.variants.ehba]
+beta = 6.0
+C = 2.0
+F_s = 0.5
+CR = 0.9
+q_beta_max = 1.0
+q_beta_min = 0.5
+laplace_offspring = 1
+accept_equal = true
+
+[optimizer.variants.ihba]
+beta = 6.0
+C = 2.0
+rho = 3.0
+F0 = 0.4
+stagnation_limit = 3
+accept_equal = true
+
+[optimizer.variants.odehba]
+beta = 6.0
+C = 2.0
+F0 = 0.3
+CR = 0.3
+oed_factor_analysis = true
+d_from_guide = false
+accept_equal = false
+levy_beta = 1.5
+
+[optimizer.variants.dmhba]
+C = 2.0
+lam = 0.2
+beta_max = 6.0
