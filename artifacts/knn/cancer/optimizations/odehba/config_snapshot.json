@@ -1,7 +1,8 @@
 {
   "paths": {
     "data_dir": "../data/splits/cancer/",
-    "results_dir": "../artifacts/knn/cancer/"
+    "artifact_dir": "../artifacts/knn/cancer/",
+    "benchmark_dir": "../results/benchmarks/knn/cancer/"
   },
   "problem": {
     "alpha": 0.99

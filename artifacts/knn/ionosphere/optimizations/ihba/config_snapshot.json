@@ -1,7 +1,8 @@
 {
   "paths": {
     "data_dir": "../data/splits/ionosphere/",
-    "results_dir": "../artifacts/knn/ionosphere/"
+    "artifact_dir": "../artifacts/knn/ionosphere/",
+    "benchmark_dir": "../results/benchmarks/knn/ionosphere/"
   },
   "problem": {
     "alpha": 0.99
