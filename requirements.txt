@@ -1,0 +1,7 @@
+# Direct third-party dependencies used by the HBA variants project.
+numpy
+pandas
+scikit-learn
+typeguard
+
+# Requires Python 3.11 or newer (tomllib is part of the standard library).
