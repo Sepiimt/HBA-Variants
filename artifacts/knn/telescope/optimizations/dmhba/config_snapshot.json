@@ -1,0 +1,75 @@
+{
+  "paths": {
+    "data_dir": "../data/splits/telescope/",
+    "artifact_dir": "../artifacts/knn/telescope/",
+    "benchmark_dir": "../results/benchmarks/knn/telescope/"
+  },
+  "problem": {
+    "alpha": 0.99
+  },
+  "knn": {
+    "n_neighbors": 5,
+    "weights": "uniform",
+    "algorithm": "auto",
+    "leaf_size": 30,
+    "p": 2,
+    "metric": "minkowski",
+    "n_jobs": 10
+  },
+  "cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "optimizer": {
+    "common": {
+      "pop_size": 30,
+      "max_iter": 100,
+      "seed": 42
+    },
+    "variants": {
+      "hba": {
+        "beta": 6.0,
+        "C": 2.0
+      },
+      "alpha4": {
+        "beta": 6.0,
+        "C": 2.0,
+        "alpha_mode": "paper"
+      },
+      "ehba": {
+        "beta": 6.0,
+        "C": 2.0,
+        "F_s": 0.5,
+        "CR": 0.9,
+        "q_beta_max": 1.0,
+        "q_beta_min": 0.5,
+        "laplace_offspring": 1,
+        "accept_equal": true
+      },
+      "ihba": {
+        "beta": 6.0,
+        "C": 2.0,
+        "rho": 3.0,
+        "F0": 0.4,
+        "stagnation_limit": 3,
+        "accept_equal": true
+      },
+      "odehba": {
+        "beta": 6.0,
+        "C": 2.0,
+        "F0": 0.3,
+        "CR": 0.3,
+        "oed_factor_analysis": true,
+        "d_from_guide": false,
+        "accept_equal": false,
+        "levy_beta": 1.5
+      },
+      "dmhba": {
+        "C": 2.0,
+        "lam": 0.2,
+        "beta_max": 6.0
+      }
+    }
+  }
+}
