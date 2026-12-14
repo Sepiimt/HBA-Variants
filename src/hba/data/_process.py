@@ -21,7 +21,7 @@ def process_and_split(
     # --- Path Validation ---
     _path_validation(Path(csv_path))
     # --- Processing DF ---
-    df = _read_file(Path(csv_path))
+    df = _read_file(Path(csv_path), dataset)
     # --- Determining Y Column Value ---
     y_column: str = (
         df.columns[y_column] 
@@ -54,13 +54,15 @@ def _path_validation(path: Path) -> None:
             "`.csv` file not found!"
         )
 
-def _read_file(path: Path) -> pd.DataFrame:
+def _read_file(path: Path, dataset: str) -> pd.DataFrame:
+    if dataset == "ionosphere":
+        return pd.read_csv(path, header=None)
     # --- Return ---
     return pd.read_csv(path)
 
 def _delete_excess_column(df: pd.DataFrame) -> pd.DataFrame:
     # --- Return ---
-    return df.drop(columns=['id', 'Unnamed: 32'], errors='ignore')
+    return df.drop(columns=['Unnamed: 32', "id"], errors='ignore')
 
 def _y_process(
           df: pd.DataFrame, 

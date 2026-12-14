@@ -8,21 +8,20 @@ from ._base import BaseOptimizer
 class IHBA(BaseOptimizer):
     """
     # IHBA
-    **Improved HBA with cubic-chaos init, random-value perturbation, and a
-    stagnation-triggered elite tangent search + differential mutation pass.**
+    **Improved HBA with cubic-chaos init, random-value perturbation, and a stagnation-triggered \
+        elite tangent search + differential mutation pass.**
+    > Source: He, Chang & Chen, Processes 2025, 13(1), 256.
 
-    **Source: He, Chang & Chen, Processes 2025, 13(1), 256.**
-
-    :param `beta`: Original HBA constants (`6`)
-    :param `C`: Original HBA constants (`2`)
-    :param `rho`: Cubic map parameter (paper: `3.0`; standard map uses `2.59`)
-    :param `F0`: Differential mutation factor (paper: `0.4`)
-    :param `stagnation_limit`: iterations of unchanged best before the hybrid pass (paper: `3`)
-    :param `accept_equal`: greedy replacement uses `<=` (as in the paper's pseudocode)
+    :param beta: Original HBA constants (`6`)
+    :param C: Original HBA constants (`2`)
+    :param rho: Cubic map parameter (paper: `3.0`; standard map uses `2.59`)
+    :param F0: Differential mutation factor (paper: `0.4`)
+    :param stagnation_limit: iterations of unchanged best before the hybrid pass (paper: `3`)
+    :param accept_equal: greedy replacement uses `<=` (as in the paper's pseudocode)
 
     ## Notes 
-    - n_evals exceeds pop_size * max_iter (init costs 2N evaluations and each
-    hybrid pass costs N more). eval_curve records cumulative evaluations per
+    - `n_evals` exceeds `pop_size * max_iter` (init costs 2N evaluations and each
+    hybrid pass costs N more). `eval_curve` records cumulative evaluations per
     iteration so you can compare variants at equal budget.
     """
 

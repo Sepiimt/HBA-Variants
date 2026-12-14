@@ -11,28 +11,26 @@ _TINY = np.finfo(float).tiny
 class ODEHBA(BaseOptimizer):
     """
     # ODEHBA
-    **Orthogonal opposition-based learning HBA with differential evolution and
-    an equilibrium pool.**
+    **Orthogonal opposition-based learning HBA with differential evolution and an equilibrium pool.**
+    > Source: Huang, Zhou, Deng, Zhao, Luo & Wei, Alexandria Eng. J. 91 (2024) 348-367.
 
-    **Source: Huang, Zhou, Deng, Zhao, Luo & Wei, Alexandria Eng. J. 91 (2024) 348-367.**
+    #### Per iteration: 
+    1. HBA candidates guided by a random member of the equilibrium pool (Eqs. 18-20); 
+    2. DE on those candidates, each trial compared with the previous individual (Eqs. 16-17); 
+    3. OOBL: per badger, the better of an orthogonal-crossover point and a Levy-opposite point \
+        replaces it if better (Eqs. 13, 15).
 
-    Per iteration: (1) HBA candidates guided by a random member of the
-    equilibrium pool (Eqs. 18-20); (2) DE on those candidates, each trial
-    compared with the previous individual (Eqs. 16-17); (3) OOBL: per badger,
-    the better of an orthogonal-crossover point and a Levy-opposite point
-    replaces it if better (Eqs. 13, 15).
-
-    :param `beta`: Original HBA constants (`6`) 
-    :param `C`: Original HBA constants (`6`)
-    :param `F0`: 0.3 (paper Table `3`)
-    :param `C`R: 0.3 (paper Table `3`)
-    :param `oed_factor_analysis`: Run orthogonal factor analysis in the OED step
-    :param `d_from_guide`: `False` -> `d_i = x_prey - x_i` (paper Eq. 3, literal) / `True`  -> `d_i = C_eq - x_i`
-    :param `accept_equal`: `False` -> strict "better" retention
-    :param `levy_beta`: Mantegna exponent (paper: `1.5`)
+    :param beta: Original HBA constants (`6`) 
+    :param C: Original HBA constants (`6`)
+    :param F0: 0.3 (paper Table `3`)
+    :param CR: 0.3 (paper Table `3`)
+    :param oed_factor_analysis`: Run orthogonal factor analysis in the OED step
+    :param d_from_guide: `False` -> `d_i = x_prey - x_i` (paper Eq. 3, literal) / `True`  -> `d_i = C_eq - x_i`
+    :param accept_equal: `False` -> strict "better" retention
+    :param levy_beta: Mantegna exponent (paper: `1.5`)
 
     ## Notes
-    - Cost per iteration is about N * (M + 3) evaluations, where `M = 2**ceil(log2(D + 1))` is the orthogonal array size (see notes).
+    - Cost per iteration is about `N * (M + 3)` evaluations, where `M = 2**ceil(log2(D + 1))` is the orthogonal array size (see notes).
     - `eval_curve` records cumulative evaluations per iteration.
     """
 

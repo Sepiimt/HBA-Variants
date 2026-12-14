@@ -12,7 +12,7 @@ class HBA(BaseOptimizer):
     **Original Honey Badger Algorithm (Hashim et al., 2022)**
 
     :param beta: ability of the badger to get food (paper default 6)
-    :param C: constant in the density factor alpha = C * exp(-t / t_max) (paper default 2)
+    :param C: constant in the density factor alpha = `C * exp(-t / t_max)` (paper default 2)
     """
 
     @typechecked

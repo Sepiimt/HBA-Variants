@@ -8,21 +8,15 @@ from .hba import HBA
 class Alpha4CycRhoHBA(HBA):
     """ 
     # HBA
-    **HBA with the logarithmic density factor alpha4
-     and a cycloid polar-diameter (rho) digging trajectory.**
+    **HBA with the logarithmic density factor alpha4 and a cycloid polar-diameter (rho) digging trajectory.**
+    > Source: Zhang, Wang, Li, Zhang, Wang & Wang, Artif. Intell. Rev. 57:55 (2024).
 
-    **Source: Zhang, Wang, Li, Zhang, Wang & Wang, Artif. Intell. Rev. 57:55 (2024).**
-
-    Digging  : x_new = x_prey + F*beta*I*x_prey + F*alpha4*d_i*s(t)       (Table 2)
-               s(t) = sqrt(x4^2 + y4^2)/2.65 * 5,  l = 0.05*pi*t
-               x4 = 10*(l - sin l)/160,  y4 = 10*(1 - cos l)/10
-    Honey    : x_new = x_prey + F*r7*alpha4*d_i
-    alpha4   : (2/9) * log(t/T) / log(1/C)                                (Eq. 11)
-
-    beta, C    : 6, 2 (original HBA)
-    alpha_mode : "paper"      -> Eq. 11 literally (constant 2/9, tuned for T~512)
-                 "normalized" -> C*ln(T/t)/ln(T): starts at C, ends at 0 for any T
-    Same cost as the baseline: N evaluations per iteration.
+    :param beta: 6 (Original HBA)
+    :param C: 2 (Original HBA)
+    :param alpha_mode: 
+        - "paper" -> Eq. 11 literally (constant 2/9, tuned for T~512) \n
+        - "normalized" -> `C*ln(T/t)/ln(T)`: starts at C, ends at 0 for any T \n
+    Same cost as the baseline: `N` evaluations per iteration.
     """
 
     @typechecked

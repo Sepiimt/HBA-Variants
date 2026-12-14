@@ -9,20 +9,15 @@ class DMHBA(BaseOptimizer):
     # --- Documentation ---
     """
     # DMHBA
-    
     **Dynamic mean-based Honey Badger Algorithm.**
+    > Source: Yasear, J. Comput. Des. Eng. 2026, 13(1), 395-461 (doi:10.1093/jcde/qwaf135).
 
-    **Source: Yasear, J. Comput. Des. Eng. 2026, 13(1), 395-461 (doi:10.1093/jcde/qwaf135).
-    Behaviour cross-checked against the authors' MATLAB reference (MIT licence).**
+    Behaviour cross-checked against the authors' MATLAB reference (MIT licence).
 
-    Digging (r < 0.5): attractor is the population mean x_m (Eq. 11)
-        x_new = x_m + F*beta(t)*I*x_m + F*r3*alpha*d_i*|cos(2*pi*r4)*(1-cos(2*pi*r5))|
-    Honey   (r >= 0.5): x_new = x_prey + F*r7*alpha*d_i                (Eq. 8, unchanged)
-    beta(t) = beta_max * (1 - exp(-lam * t / T))                       (Eq. 9)
-    alpha   = C * exp(-t / T)                                          (Eq. 7)
-
-    C, lam, beta_max : 2, 0.2, 6 (paper Table 4 and Eq. 9)
-    Cost: N evaluations per iteration, like the baseline HBA.
+    :param C: `2` (paper Table 4 and Eq. 9)
+    :param lam: `0.2` (paper Table 4 and Eq. 9)
+    :param beta_max: `6` (paper Table 4 and Eq. 9)
+    :param Cost: `N` evaluations per iteration, like the baseline HBA.
     """
 
     @typechecked

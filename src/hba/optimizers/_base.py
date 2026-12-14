@@ -7,8 +7,9 @@ import numpy as np
 class BaseOptimizer(ABC):
     """Common interface for all continuous, minimizing population optimizers.
 
-    objective : callable taking a 1D np.ndarray of shape (dim,), returning a float.
-    lb, ub    : scalar or array of shape (dim,).
+    :param objective: Callable taking a 1D np.ndarray of shape (dim,), returning a float.
+    :param lb: Scalar or array of shape (dim,).
+    :param ub: Scalar or array of shape (dim,).
     """
 
     def __init__(
