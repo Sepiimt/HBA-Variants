@@ -1,7 +1,11 @@
-# One config for every HBA variant.
-#   python scripts/knn/run_optimization.py configs/knn.toml --variant hba
-#   python scripts/knn/run_optimization.py configs/knn.toml --variant all
-#   python scripts/knn/run_evaluation.py   configs/knn.toml --variant all
+# One config for every HBA variant (run from the scripts/ folder).
+#   python knn/run_optimization.py ../configs/cancer.toml --variant hba     # one variant (or: all)
+#   python knn/run_evaluation.py   ../configs/cancer.toml --variant all
+# NEW(2): experiment scripts (their --variant defaults to "all")
+#   python knn/bench_parallel.py   ../configs/cancer.toml   # evaluation time + worker scaling + run-time projection
+#   python knn/run_multiseed.py    ../configs/cancer.toml   # seeds x protocols A/B -> artifacts/.../multiseed.json (resumable)
+#   python knn/run_exhaustive.py   ../configs/cancer.toml   # every mask (small D only) -> artifacts/.../exhaustive.json
+#   python knn/aggregate.py        ../configs/cancer.toml   # tables, tests, convergence -> results/.../summary.json
 
 [paths]
 data_dir = "../data/splits/cancer/"      # contains x_train.npy, y_train.npy, x_test.npy, y_test.npy
@@ -74,3 +78,34 @@ levy_beta = 1.5
 C = 2.0
 lam = 0.2
 beta_max = 6.0
+
+# --- Baselines (NEW(2)) ------------------------------------------------------
+# They are ordinary "variants": run_optimization / run_evaluation / run_multiseed pick them up automatically.
+
+# Random search: no search strategy, same objective, budget and seeds as every other variant.
+#   "stratified": subset size drawn uniformly from 1..D, then a random subset of that size
+#   "uniform":    every feature kept with probability 0.5 (sizes concentrate around D/2)
+[optimizer.variants.random]
+sampler = "stratified"
+
+# Sequential forward selection: deterministic greedy wrapper (one run is enough, no seeds). Same objective and CV folds.
+#   stop = "no_improvement": stop when a step fails to lower the best fitness by more than min_delta (that feature is not added)
+#   stop = "full_path":      add all D features, return the best subset on the path
+# Cost: at most D(D+1)/2 evaluations (465 for D=30, 595 for D=34, 55 for D=10).
+[optimizer.variants.sfs]
+stop = "no_improvement"
+min_delta = 0.0
+
+# --- Multi-seed experiments (NEW(2)): scripts/knn/run_multiseed.py -----------
+[multiseed]
+seeds = 30              # independent seeds per stochastic variant: seed_start ... seed_start + seeds - 1
+seed_start = 0
+protocols = ["B", "A"]  # B = every variant with its own settings (as configured above); A = equal budget.
+                        # A's per-variant iteration count is derived from B's measured cost, so B always runs first.
+budget = 0              # Protocol A budget; 0 -> pop_size * (max_iter + 1) from [optimizer.common] (= HBA's cost)
+budget_unit = "calls"   # "calls": every objective call counts (standard) | "unique": only distinct masks count (real compute)
+workers = 0             # parallel worker processes; 0 -> CPU count - 2 (see knn/bench_parallel.py)
+
+# Optional explicit Protocol-A overrides per variant (they win over the derived iteration count), for example:
+# [multiseed.protocol_a.overrides.odehba]
+# pop_size = 8
