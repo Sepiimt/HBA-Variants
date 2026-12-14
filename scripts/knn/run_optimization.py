@@ -8,10 +8,10 @@ sys.path.insert(0, str(SRC))
 
 # --- Imports ---
 from datetime import datetime as dt
-from hba.utils.builders import build_optimizer, build_problem
-from hba.utils.cli import make_parser
-from hba.utils.config import load_config, resolve_variants
-from hba.utils.io import load_split, path_creator, save_optimization
+from hba.utils._builders import build_optimizer, build_problem
+from hba.utils._cli import make_parser
+from hba.utils._config import load_config, resolve_variants
+from hba.utils._io import load_split, path_creator, save_optimization
 
 # --- Constants ---
 TASK = "knn"
