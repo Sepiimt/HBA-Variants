@@ -1,4 +1,4 @@
-# Honey Badger Algorithm Variants for KNN Feature Selection
+# Honey Badger Algorithm Variants Comparison On KNN Feature Selection
 
 **A ground-up implementation of six Honey Badger Algorithm (HBA) variants — HBA, α4CycρHBA, EHBA, IHBA, ODEHBA and DM-HBA — plus random-search and sequential-forward-selection baselines, unified behind a single optimizer interface and compared on wrapper feature selection for a k-nearest-neighbour classifier under two budget protocols (own settings vs. equal objective-call budget).**
 
